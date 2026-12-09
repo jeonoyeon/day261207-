@@ -1,0 +1,175 @@
+/* 과제 기능용으로 새로 추가한 요소에만 적용합니다. */
+.course-tools {
+  margin-top: 24px;
+}
+.course-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.course-nav a {
+  display: block;
+  text-decoration: none;
+}
+.course-nav a[aria-current="page"] {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.course-tools h2 { margin-top: 0; }
+.course-profile div + div { margin-top: 8px; }
+.course-profile dt { font-weight: 700; }
+.course-profile dd { margin-left: 0; }
+.course-map { width: min(100%, 520px); height: auto; }
+.course-list-button { flex: 0 0 auto; }
+.course-report-number { margin: 6px 0 0; font-size: 0.75rem; }
+@media (max-width: 420px) {
+  .course-nav { flex-direction: column; align-items: flex-start; }
+}
+
+.course-home {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px 24px;
+  align-items: center;
+  margin-top: 0;
+  padding: 12px 15px;
+  background: #fffefa;
+  border: 1.5px solid #222624;
+  border-radius: 13px 17px 12px 16px;
+  box-shadow: 3px 4px 0 #dce8c8;
+}
+.home-greeting,
+.home-utilities {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.home-greeting p { margin: 0 4px 0 0; font-weight: 750; font-size: 0.82rem; }
+.course-home button,
+.course-weather summary { min-height: 34px; padding: 6px 10px; font-size: 0.73rem; }
+#toggle-theme { display: inline-flex; align-items: center; gap: 6px; }
+.theme-symbol { width: 13px; height: 13px; border: 2px solid currentColor; border-radius: 50%; box-shadow: inset -3px -2px currentColor; }
+#toggle-theme[aria-pressed="true"] .theme-symbol { background: currentColor; box-shadow: 0 0 0 2px #222624, 0 0 0 3px currentColor; }
+#click-count { font-size: 0.73rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.course-weather { position: relative; }
+.course-weather summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 750;
+  background: #eaf3ff;
+  border: 1.5px solid #222624;
+  border-radius: 9px 11px 8px 10px;
+}
+.course-weather summary::-webkit-details-marker { display: none; }
+.course-weather summary::after { content: '▾'; }
+.course-weather[open] summary::after { content: '▴'; }
+.course-weather-body {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 218px;
+  padding: 10px;
+  background: #fff;
+  border: 1.5px solid #222624;
+  border-radius: 10px 14px 9px 12px;
+  box-shadow: 3px 4px 0 #dce8c8;
+}
+.course-weather select { min-height: 34px; padding: 4px 7px; font: inherit; border: 1.5px solid #222624; border-radius: 8px; }
+.course-weather #output { margin: 8px 0 4px; font-weight: 750; }
+.course-weather .weather-credit { margin: 0; font-size: 0.7rem; color: var(--muted); }
+.course-weather .weather-credit a { color: inherit; }
+@media (max-width: 700px) {
+  .course-home { align-items: flex-start; flex-direction: column; }
+  .course-weather-body { right: auto; left: 0; width: min(218px, 55vw); }
+}
+
+/* 기본 디자인은 그대로 두고 어두운 테마만 별도로 지정합니다. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #eef4e5;
+  --muted: #b7c2ae;
+  --line: #56664e;
+  --paper: #202a22;
+  --night-ground: #141a16;
+  --night-panel: #1e2920;
+  --night-field: #151e18;
+  --night-accent: #c6ef95;
+  --night-border: #52664c;
+  --night-shadow: #0b110c;
+  background: var(--night-ground);
+}
+:root[data-theme="dark"] body {
+  color: var(--ink);
+  background: radial-gradient(ellipse at 92% 18%, #30432b 0, transparent 27rem), var(--night-ground);
+}
+:root[data-theme="dark"] :is(.brand, .site-nav a, .header-note, .board-heading h2, .form-heading h2,
+  .card-title-line h3, .empty-state h3, .search-box input) { color: var(--ink); }
+:root[data-theme="dark"] .hero {
+  background: linear-gradient(128deg, #344b26 0%, #202f22 54%, #171f19 100%);
+  border-color: #70855d;
+  box-shadow: 5px 6px 0 var(--night-shadow);
+}
+:root[data-theme="dark"] .hero h1 { color: #f1f7e6; }
+:root[data-theme="dark"] .hero-copy > p:not(.eyebrow) { color: #c9d8bd; }
+:root[data-theme="dark"] .hero .eyebrow { color: #f0d98e; background: #4b4027; border-color: #a38a53; }
+:root[data-theme="dark"] .hero-link { color: #171f13; background: var(--night-accent); border-color: var(--night-accent); }
+:root[data-theme="dark"] .hero-link:hover { background: #dcffb1; }
+:root[data-theme="dark"] .art-notification { color: #daf7b3; background: #1a251a; border-color: #799666; }
+:root[data-theme="dark"] .art-mascot { filter: brightness(.88) saturate(.87); }
+:root[data-theme="dark"] :is(.launcher-button, .stat-card, .board, .form-panel, .report-card, .course-home, .course-weather-body) {
+  color: var(--ink);
+  background: var(--night-panel);
+  border-color: var(--night-border);
+  box-shadow: 3px 4px 0 var(--night-shadow);
+}
+:root[data-theme="dark"] .launcher-button:hover { background: #29372a; }
+:root[data-theme="dark"] .stat-note { background: #382f20; border-color: #7f6d45; }
+:root[data-theme="dark"] .stat-note p { color: #e9d7a4; }
+:root[data-theme="dark"] .stat-card strong { color: var(--ink); }
+:root[data-theme="dark"] :is(.connection-status, .result-count, .eyebrow, .category-tag, .card-date, .card-location,
+  .card-description, .status-label, .optional, .privacy-note, .empty-state, footer p, .search-box > span) { color: var(--muted); }
+:root[data-theme="dark"] :is(.connection-status.is-error, .form-message) { color: #ffb1bb; }
+:root[data-theme="dark"] :is(.form-message.success, .card-action.resolve-action, .status-label.is-resolved, .course-weather .weather-credit a) { color: var(--night-accent); }
+:root[data-theme="dark"] :is(.search-box, .filter-button, .button-secondary, .course-weather select, .type-option span) {
+  color: var(--ink);
+  background: var(--night-field);
+  border-color: var(--night-border);
+}
+:root[data-theme="dark"] :is(.search-box input::placeholder, #report-form input::placeholder, #report-form textarea::placeholder) { color: var(--muted); }
+:root[data-theme="dark"] :is(.filter-button:hover, .button-secondary:hover, .card-action:hover) { color: var(--ink); background: #344237; border-color: #778e6b; }
+:root[data-theme="dark"] :is(.filter-button.active, .button-primary, .type-option input:checked + span) {
+  color: #171e13;
+  background: var(--night-accent);
+  border-color: var(--night-accent);
+}
+:root[data-theme="dark"] .course-weather summary { color: #d2e9f9; background: #253746; border-color: #59788f; }
+:root[data-theme="dark"] .report-card:hover { background: #29372a; border-color: #778e6b; box-shadow: 3px 4px 0 var(--night-shadow); }
+:root[data-theme="dark"] :is(.card-bottom, footer) { border-color: var(--night-border); }
+:root[data-theme="dark"] .card-action { color: var(--muted); }
+:root[data-theme="dark"] :is(.match-tag, .match-notice, .empty-state) { background: var(--night-field); border-color: #677d5c; }
+:root[data-theme="dark"] :is(.match-tag, .match-notice) { color: #dbf1bf; }
+:root[data-theme="dark"] :is(#report-form > label, .type-picker legend) { color: var(--ink); }
+:root[data-theme="dark"] :is(#report-form input:not([type="radio"]), #report-form select, #report-form textarea) {
+  color: var(--ink);
+  background: var(--night-field);
+  border-color: var(--night-border);
+}
+:root[data-theme="dark"] :is(#report-form input:focus, #report-form select:focus, #report-form textarea:focus) { border-color: var(--night-accent); }
+:root[data-theme="dark"] .app-tabs { background: rgb(24 34 26 / 96%); border-color: var(--night-border); box-shadow: 3px 4px 0 var(--night-shadow); }
+:root[data-theme="dark"] .app-tabs a { color: var(--muted); }
+:root[data-theme="dark"] .app-tabs a[aria-current="page"] { color: #171e13; background: var(--night-accent); }
+
+.board-heading h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.3rem, 3vw, 1.55rem);
+  letter-spacing: -0.06em;
+}
+#board-title, #report-form { scroll-margin-top: 16px; }

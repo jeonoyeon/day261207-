@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="캠퍼스 분실물과 습득물을 등록하고 검색하세요.">
+    <title>아차차 | 캠퍼스 분실물</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="course.css">
+    <script src="theme.js"></script>
+    <script src="load-config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="아차차 홈">
+        <span class="brand-mark" aria-hidden="true">아!</span>
+        <span>아차차</span>
+      </a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="#board-title">분실물 찾기</a>
+        <a href="#report-form">제보 등록</a>
+      </nav>
+      <p class="header-note">캠퍼스 분실물 안내</p>
+    </header>
+
+    <main>
+      <nav class="course-nav" aria-label="페이지 이동">
+          <a class="filter-button" href="index.html">홈</a>
+          <a class="filter-button" href="about.html">내 정보</a>
+          <a class="filter-button" href="guestbook.html" aria-current="page">방명록</a>
+      </nav>
+      <section class="dashboard" aria-label="분실물 현황">
+        <article class="stat-card">
+          <span class="stat-icon stat-lost" aria-hidden="true">?</span>
+          <div><p>분실 제보</p><strong id="lost-count">0</strong></div>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon stat-found" aria-hidden="true">✓</span>
+          <div><p>습득 제보</p><strong id="found-count">0</strong></div>
+        </article>
+        <article class="stat-card stat-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <p>연락처나 학번은 올리지 않도록<br>조심해 주세요.</p>
+        </article>
+      </section>
+
+      <p id="connection-status" class="connection-status" role="status" aria-live="polite">서버 연결 중</p>
+
+      <section class="board-layout">
+        <section class="board" aria-labelledby="board-title">
+          <div class="board-heading">
+            <div>
+              <p class="eyebrow">제보 목록</p>
+              <h1 id="board-title">분실물 제보</h1>
+            </div>
+            <span id="result-count" class="result-count" aria-live="polite">0건</span>
+            <button id="load-list" class="filter-button course-list-button" type="button" disabled>목록 보기</button>
+          </div>
+
+          <div class="board-tools">
+            <label class="search-box">
+              <span class="visually-hidden">물건명, 종류 또는 장소로 검색</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="물건명, 종류, 장소 검색">
+            </label>
+            <div class="filters" role="group" aria-label="제보 유형 필터">
+              <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">전체</button>
+              <button class="filter-button" type="button" data-filter="lost" aria-pressed="false">분실</button>
+              <button class="filter-button" type="button" data-filter="found" aria-pressed="false">습득</button>
+            </div>
+          </div>
+
+          <div id="match-notice" class="match-notice" hidden role="status"></div>
+          <ul id="report-list" class="report-list" aria-live="polite"></ul>
+          <div id="empty-state" class="empty-state">
+            <span aria-hidden="true">⌕</span>
+            <h3>아직 새 소식이 없어요</h3>
+            <p>먼저 알려줄래요?</p>
+          </div>
+          <div id="no-results" class="empty-state" hidden>
+            <span aria-hidden="true">↗</span>
+            <h3>앗, 아직 못 찾았어요</h3>
+            <p>다른 말로 검색해 볼까요?</p>
+          </div>
+        </section>
+
+        <aside class="form-panel" aria-labelledby="form-title">
+          <div class="form-heading">
+            <p class="eyebrow">새 제보</p>
+            <h2 id="form-title">제보 작성</h2>
+            <p>물건 정보를 입력해 주세요.</p>
+          </div>
+          <form id="report-form">
+            <input id="report-id" name="id" type="hidden">
+            <fieldset class="type-picker">
+              <legend>제보 유형</legend>
+              <label class="type-option">
+                <input type="radio" name="type" value="lost" checked>
+                <span>분실</span>
+              </label>
+              <label class="type-option">
+                <input type="radio" name="type" value="found">
+                <span>습득</span>
+              </label>
+            </fieldset>
+
+            <label for="alias">작성자 별칭</label>
+            <input id="alias" name="alias" type="text" maxlength="24" placeholder="예: oyeon1010" required>
+
+            <label for="item-name">물건명</label>
+            <input id="item-name" name="itemName" type="text" maxlength="50" placeholder="예: 검정색 카드지갑" required>
+
+            <label for="category">종류</label>
+            <select id="category" name="category" required>
+              <option value="">종류 선택</option>
+              <option value="전자기기">전자기기</option>
+              <option value="지갑·카드">지갑·카드</option>
+              <option value="가방·옷">가방·옷</option>
+              <option value="문구·책">문구·책</option>
+              <option value="열쇠·소지품">열쇠·소지품</option>
+              <option value="기타">기타</option>
+            </select>
+
+            <label for="location">장소</label>
+            <input id="location" name="location" type="text" maxlength="60" placeholder="예: 도서관 2층 열람실" required>
+
+            <label for="date">분실·습득 날짜</label>
+            <input id="date" name="date" type="date" required>
+
+            <label for="description">상세 정보 <span class="optional">선택</span></label>
+            <textarea id="description" name="description" rows="3" maxlength="240" placeholder="색상, 모양 등 식별에 필요한 정보를 입력하세요"></textarea>
+
+            <p class="privacy-note">연락처나 학번은 올리지 않도록 조심해 주세요.</p>
+            <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+            <p id="report-verification" class="form-message success" role="status" hidden></p>
+            <div class="form-actions">
+              <button id="cancel-edit" class="button-secondary" type="button" hidden>수정 취소</button>
+              <button id="submit-button" class="button-primary" type="submit" disabled>소식 남기기</button>
+            </div>
+          </form>
+        </aside>
+      </section>
+    </main>
+
+    <footer>
+      <p>아차차 · 캠퍼스 분실물</p>
+      <p>수업용 API 기반 시제품</p>
+    </footer>
+
+    <nav class="app-tabs" aria-label="빠른 메뉴">
+      <a href="index.html"><span aria-hidden="true">⌂</span><span>홈</span></a>
+      <a href="#board-title" aria-current="page"><span aria-hidden="true">⌕</span><span>제보 보기</span></a>
+      <a href="#report-form"><span aria-hidden="true">＋</span><span>소식 남기기</span></a>
+    </nav>
+  </body>
+</html>

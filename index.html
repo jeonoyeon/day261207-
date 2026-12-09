@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="캠퍼스 분실물과 습득물을 등록하고 검색하세요.">
+    <title>아차차 | 캠퍼스 분실물</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="course.css">
+    <script src="theme.js"></script>
+    <script src="home.js" defer></script>
+    <script src="weather.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="아차차 홈">
+        <span class="brand-mark" aria-hidden="true">아!</span>
+        <span>아차차</span>
+      </a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <a href="guestbook.html#board-title">분실물 찾기</a>
+        <a href="guestbook.html#report-form">제보 등록</a>
+      </nav>
+      <p class="header-note">캠퍼스 분실물 안내</p>
+    </header>
+
+    <main>
+      <nav class="course-nav" aria-label="페이지 이동">
+          <a class="filter-button" href="index.html" aria-current="page">홈</a>
+          <a class="filter-button" href="about.html">내 정보</a>
+          <a class="filter-button" href="guestbook.html">방명록</a>
+      </nav>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">분실물 알림</p>
+          <h1>아차차 소지품을<br class="hero-title-break"> 찾아보아요!</h1>
+          <p>잃어버렸다면 찾아보고, 발견했다면 알려주세요!</p>
+          <a class="hero-link" href="guestbook.html#report-form">소식 남기기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-notification">띵동! 새 분실물 소식이 도착했어요.</div>
+          <svg class="art-mascot" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="crayon-edges" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="12" result="grain"/>
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+            <path d="M33 223c39-50 128-66 207-37 47 17 73 49 103 41" fill="none" stroke="#ff9eae" stroke-width="13" stroke-linecap="round" opacity=".68"/>
+            <path d="M45 231c58-37 132-42 207-19" fill="none" stroke="#ffd95e" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+            <g filter="url(#crayon-edges)" stroke="#252820" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M141 100c-29-39-31-85-13-91 22-8 39 36 42 79" fill="#fff2df" stroke-width="6"/>
+              <path d="M177 86c8-44 34-72 51-57 15 13-1 48-22 75" fill="#fff2df" stroke-width="6"/>
+              <path d="M133 174c-18 27-16 73 10 94 28 23 76 17 92-12 14-25 7-61-11-79" fill="#b9ec98" stroke-width="6"/>
+              <path d="M132 118c0-34 25-58 56-57 34 1 57 29 54 63-2 35-26 57-58 55-32-2-53-27-52-61Z" fill="#fff6e8" stroke-width="6"/>
+              <path d="M136 183c17 18 49 23 74 9l8 22c-27 21-62 17-82-5Z" fill="#ff9eae" stroke-width="5"/>
+              <path d="M201 211c20-17 42-14 54 2l-12 39-35-9Z" fill="#ffe36a" stroke-width="5"/>
+              <path d="M218 226c12 5 22 16 27 29" fill="none" stroke-width="4"/>
+              <path d="M146 229c-12 7-17 20-10 29 7 9 21 4 29-5m57-1c9 12 23 14 29 6 6-8-1-20-11-27" fill="#fff6e8" stroke-width="5"/>
+              <path d="M152 138c0-3 2-5 5-5m44 1c3 0 5 2 5 5" fill="none" stroke-width="6"/>
+              <path d="M169 153q9 9 18 0" fill="none" stroke-width="4"/>
+              <path d="M143 153c5-5 11-5 16 0m47 0c5-5 11-5 16 0" fill="none" stroke="#f08c9b" stroke-width="5"/>
+              <path d="m168 212 7 6 7-6m13 1 7 6 7-6" fill="none" stroke="#6c984c" stroke-width="3"/>
+              <path d="M250 237c11-2 18 3 19 11 1 7-5 12-13 11-9-1-14-8-12-15 1-4 3-6 6-7Zm6 22 1 12m-9-7 17 1" fill="#ffe36a" stroke-width="4"/>
+            </g>
+            <path d="M127 20c-5 21 4 46 15 61m69-38c-12 13-20 29-22 42m-30 112c15 8 33 10 49 4m-13-97c8 3 12 10 13 17m-73 71c-7 10-8 20-5 29" fill="none" stroke="#d59457" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            <path d="M135 31c3 12 7 22 13 31m-6-38 7 20m57-1-8 17m16-13-9 16M144 206l13 6m-7 3 12 7m7-5 12 6m12-8 10-5m-61 33 9-5m18 8 11-5m-2-42 9 5m14 4 10-4m-85-59 8 2m64 2 7 1" fill="none" stroke="#d59457" stroke-width="2.5" stroke-linecap="round" opacity=".62"/>
+            <path d="m272 180 9 2m-8 7 6 2m-7 47 7 2m12 0 5 1m36-62 7 1m14 2 7 1" fill="none" stroke="#c7a746" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
+            <path d="M289 53 295 67l14 5-14 5-6 14-5-14-14-5 14-5 5-14Z" fill="#ffdb58" stroke="#252820" stroke-width="3" stroke-linejoin="round"/>
+            <path d="m83 97 4 9 10 4-10 3-4 10-4-10-10-3 10-4 4-9Z" fill="#ff91a4" stroke="#252820" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M307 111q12-12 22 0m-16 12q9-8 18 1" fill="none" stroke="#4d7ed2" stroke-width="4" stroke-linecap="round"/>
+            <g transform="rotate(4 335 202)">
+              <path d="M274 151q3-5 9-3l112 7q7 1 6 8l-4 78q0 7-8 7l-108-8q-8-1-7-8Z" fill="#fff9dc" stroke="#252820" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="m286 169 99 6m-99 73 95 6" fill="none" stroke="#f0c64c" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+              <text x="292" y="190" fill="#252820" font-size="12" font-weight="800" font-family="system-ui, sans-serif">찾는 물건이</text>
+              <text x="292" y="209" fill="#252820" font-size="12" font-weight="800" font-family="system-ui, sans-serif">올라왔는지</text>
+              <text x="292" y="228" fill="#252820" font-size="12" font-weight="800" font-family="system-ui, sans-serif">확인해 봐!</text>
+            </g>
+            <path d="M308 270q24-9 48 1m-28 8 16-7 15 5" fill="none" stroke="#5d9b45" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </section>
+
+      <nav class="quick-menu" aria-label="빠른 메뉴">
+        <a class="launcher-button launcher-lost" href="guestbook.html?filter=lost#board-title">
+          <span class="launcher-icon" aria-hidden="true">⌕</span>
+          <span>분실 제보</span>
+        </a>
+        <a class="launcher-button launcher-found" href="guestbook.html?filter=found#board-title">
+          <span class="launcher-icon" aria-hidden="true">✓</span>
+          <span>습득 제보</span>
+        </a>
+        <a class="launcher-button launcher-write" href="guestbook.html#report-form">
+          <span class="launcher-icon" aria-hidden="true">＋</span>
+          <span>소식 남기기</span>
+        </a>
+      </nav>
+
+      <section class="course-tools course-home" aria-label="홈 기능">
+        <div class="home-greeting">
+          <p id="greeting" role="status">안녕하세요. oyeon1010입니다.</p>
+          <button id="change-greeting" class="button-secondary" type="button">인사 바꾸기</button>
+        </div>
+        <div class="home-utilities">
+          <button id="toggle-theme" class="button-secondary" type="button" aria-pressed="false">
+            <span class="theme-symbol" aria-hidden="true"></span><span id="theme-label">다크 모드</span>
+          </button>
+          <details class="course-weather">
+            <summary>현재 기온</summary>
+            <div class="course-weather-body">
+              <label class="visually-hidden" for="city">도시 선택</label>
+              <select id="city">
+                <option value="seoul">서울</option>
+                <option value="jeonju" selected>전주</option>
+                <option value="iksan">익산</option>
+              </select>
+              <button id="run-button" class="button-secondary" type="button">기온 조회</button>
+              <p id="output" role="status">도시를 골라 주세요.</p>
+              <p class="weather-credit">날씨 데이터 <a href="https://open-meteo.com/">Open-Meteo</a></p>
+            </div>
+          </details>
+          <span id="click-count" role="status">클릭 0회</span>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>아차차 · 캠퍼스 분실물</p>
+      <p>수업용 API 기반 시제품</p>
+    </footer>
+
+    <nav class="app-tabs" aria-label="빠른 메뉴">
+      <a href="#" aria-current="page"><span aria-hidden="true">⌂</span><span>홈</span></a>
+      <a href="guestbook.html#board-title"><span aria-hidden="true">⌕</span><span>제보 보기</span></a>
+      <a href="guestbook.html#report-form"><span aria-hidden="true">＋</span><span>소식 남기기</span></a>
+    </nav>
+  </body>
+</html>
