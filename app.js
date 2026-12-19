@@ -54,6 +54,20 @@ async function apiRequest(url, options = {}) {
   });
 
   if (!response.ok) {
+    let serverMessage = '';
+    try {
+      const body = await response.clone().json();
+      serverMessage = typeof body?.message === 'string' ? body.message : '';
+    } catch {
+      // 응답 본문이 JSON이 아니면 상태 코드 안내만 사용합니다.
+    }
+
+    if (response.status === 401 && serverMessage.includes('permission denied')) {
+      throw new Error('Supabase에 글 수정 권한이 없습니다. anon 역할의 UPDATE 권한과 정책을 확인해 주세요.');
+    }
+    if (response.status === 401 || response.status === 403) {
+      throw new Error('Supabase 요청이 거절되었습니다. 공개 키와 테이블 권한을 확인해 주세요.');
+    }
     throw new Error(`요청에 실패했습니다 (HTTP ${response.status}).`);
   }
 
